@@ -40,6 +40,14 @@ A Codex-native translation of **GRAVITAS** (Engineering Reliability Runtime) —
 python ~/.codex/skills/gravitas/scripts/gravitas_cli.py doctor
 ```
 
+## Closer-to-Native Enforcement in Codex
+
+Because Codex does not expose Antigravity's blocking `PreToolUse` / `Stop` hooks, this repo ships three optional hardening layers:
+
+1. **Exec-policy rules (`rules/gravitas.rules`):** Starter Starlark `prefix_rule(...)` entries to prompt on destructive commands (`git push --force`, `git reset --hard`, `git clean -fd`). Review and merge into `~/.codex/rules/default.rules`.
+2. **Turn-ended notifier (`skills/gravitas/scripts/codex_notify_check.py`):** Read-only checker you can chain from `config.toml`'s `notify` hook to surface unsatisfied acceptance criteria or invalid evidence chains at the end of a turn (add `--strict` for exit code `1` in scripts/CI).
+3. **Git pre-commit gate (`templates/pre-commit`):** Copy to `.git/hooks/pre-commit` (and `chmod +x`) to block commits when an active `.gravitas/sessions` contract in that repo has pending criteria or a broken hash chain.
+
 ## Running Tests
 
 ```bash

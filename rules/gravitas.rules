@@ -1,0 +1,17 @@
+# GRAVITAS starter execpolicy rules for OpenAI Codex
+#
+# Copy or merge desired rules into ~/.codex/rules/default.rules (or a project rules file).
+# Review carefully before enabling: these use Codex Starlark prefix_rule(...) syntax.
+
+# Require explicit prompt before destructive force-pushes
+prefix_rule(pattern=["git", "push", "--force"], decision="prompt")
+prefix_rule(pattern=["git", "push", "-f"], decision="prompt")
+
+# Require explicit prompt before hard resets or cleaning untracked files
+prefix_rule(pattern=["git", "reset", "--hard"], decision="prompt")
+prefix_rule(pattern=["git", "clean", "-fd"], decision="prompt")
+
+# Allow read-only GRAVITAS inspection commands without extra prompting
+prefix_rule(pattern=["python", "-m", "unittest"], decision="allow")
+prefix_rule(pattern=["git", "status"], decision="allow")
+prefix_rule(pattern=["git", "diff"], decision="allow")

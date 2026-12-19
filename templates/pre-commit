@@ -1,0 +1,31 @@
+#!/usr/bin/env sh
+# GRAVITAS Git pre-commit gate (optional)
+# Copy to .git/hooks/pre-commit and run: chmod +x .git/hooks/pre-commit
+
+set -eu
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+SESSIONS_DIR="$REPO_ROOT/.gravitas/sessions"
+
+if [ ! -d "$SESSIONS_DIR" ]; then
+  exit 0
+fi
+
+CODEX_HOME_DIR="${CODEX_HOME:-$HOME/.codex}"
+CLI="$CODEX_HOME_DIR/skills/gravitas/scripts/codex_notify_check.py"
+
+if [ ! -f "$CLI" ]; then
+  CLI="$REPO_ROOT/skills/gravitas/scripts/codex_notify_check.py"
+fi
+
+if [ ! -f "$CLI" ]; then
+  echo "[GRAVITAS] codex_notify_check.py not found; skipping gate." >&2
+  exit 0
+fi
+
+PYTHON_BIN="python3"
+if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
+  PYTHON_BIN="python"
+fi
+
+"$PYTHON_BIN" "$CLI" --workspace "$REPO_ROOT" --strict
