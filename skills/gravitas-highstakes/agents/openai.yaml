@@ -1,0 +1,8 @@
+interface:
+  display_name: "GRAVITAS High-Stakes"
+  short_description: "Mandatory checkpoint for irreversible changes"
+  brand_color: "#DC2626"
+  default_prompt: "Use $gravitas-highstakes to review risks, run a dry-run, and get confirmation before executing this high-stakes change."
+
+policy:
+  allow_implicit_invocation: true

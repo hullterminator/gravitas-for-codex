@@ -1,0 +1,8 @@
+interface:
+  display_name: "GRAVITAS"
+  short_description: "Contract-first engineering reliability runtime"
+  brand_color: "#2563EB"
+  default_prompt: "Use $gravitas to plan, implement, and verify this engineering task with a contract and executable evidence."
+
+policy:
+  allow_implicit_invocation: true
